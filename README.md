@@ -1,5 +1,7 @@
 # design-doc-to-plan
 
+> Published at https://github.com/teaytumza-creator/design-doc-to-plan
+
 A MiniMax Code / Claude Code–compatible **skill** that turns a design document into an implementation plan you can actually build from.
 
 > Input: a PRD, spec, architecture note, or requirements list.
