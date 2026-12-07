@@ -87,6 +87,15 @@ git push -u origin main
   git push origin v0.1.0
   ```
 
+## Known limit when publishing through a GitHub App
+
+Publishing through the connected GitHub App (MCP connector) works file by file via the Contents API, but GitHub refuses writes under `.github/workflows/` for app tokens that lack the `workflows` permission — the request returns `403 Resource not accessible by integration`.
+
+Symptom and fix:
+- `scripts/validate-skill.mjs` and every other file publish normally; only `.github/workflows/validate.yml` is rejected.
+- Add the file once by hand at https://github.com/teaytumza-creator/design-doc-to-plan (drag and drop into `.github/workflows/`), or grant the GitHub App the **Workflows: write** permission and re-push it.
+- `push_files` (the Git Data API) fails with the same 403 for this app, so a single multi-file commit is not available — the published history is one commit per file.
+
 ## Install from the published repo
 
 ```bash
